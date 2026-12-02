@@ -1,0 +1,10 @@
+# Build trees
+build/
+build-*/
+cmake-build-*/
+
+# Editor / OS noise
+.DS_Store
+*.swp
+compile_commands.json
+.cache/

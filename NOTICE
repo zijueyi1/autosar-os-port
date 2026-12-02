@@ -1,0 +1,48 @@
+haloos-rt
+Copyright 2026 Evan Yi
+
+This repository is a derivative work of an AUTOSAR OS compatibility layer.
+
+Upstream origin
+---------------
+  Project : HaloOS VCOS RT Framework (os_rt_framework)
+  Copyright (c) 2025 Li Auto Inc. and its affiliates
+  License : Apache License 2.0
+  Baseline: commit 8d0576b30ff9df6b8553f304265d69d9428bcd35
+            (tag/branch reference: gitee.com/haloos, 2026-06-17)
+
+What is upstream and what is mine
+---------------------------------
+  Upstream, retained (Apache-2.0 attribution requirement):
+    - the framework files under src/ and inc/, including the per-file copyright
+      header "Copyright (c) 2025 Li Auto Inc. and its affiliates"
+    - the external symbol names those files define and reference
+
+  Mine (new work, Copyright 2026 Evan Yi, Apache-2.0):
+    - host/ : the host-side portable units (list, status-code algebra, atomic
+      port, offset-based container recovery, and arithmetic/boundary checks)
+      plus their build files and self-tests
+    - inc/hkos_arith.h : pure C11 arithmetic and boundary helpers shared
+      between src/ and host/
+    - CMakeLists.txt, CMakePresets.json, docs/, README.md
+    - the directory layering, the file-name scheme, the two expression-level
+      rewrites and the two large-file splits
+
+  Where a file is an adaptation of an upstream file, the adaptation says so in
+  its own header block: it keeps the upstream copyright line, adds mine, and
+  states exactly what changed.
+
+Trademarks and standard vocabulary
+----------------------------------
+  AUTOSAR, OSEK/VDX and the API identifiers defined by those standards
+  (OsTask, ActivateTask, EventMaskType, ISRType, StatusType, ...) are standard
+  vocabulary and are deliberately NOT renamed anywhere in this repository.
+  Renaming them would stop the code from being an AUTOSAR OS compatibility
+  layer at all.
+
+No warranty
+-----------
+  Licensed under the Apache License, Version 2.0 (see LICENSE). Distributed on
+  an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+  express or implied. This repository carries no certification claim of any
+  kind: it is not a TUV/ASIL assessed stack and it is not a production RTOS.

@@ -1,5 +1,7 @@
 # autosar-os-port — host-testable extraction and layered layout of an AUTOSAR CP compatibility layer
 
+[![CI](https://github.com/zijueyi1/autosar-os-port/actions/workflows/ci.yml/badge.svg)](https://github.com/zijueyi1/autosar-os-port/actions/workflows/ci.yml)
+
 An AUTOSAR Classic Platform (CP) OS compatibility layer organized by module
 responsibility, paired with host-compilable C11 portable units and shared
 pure-C11 kernel arithmetic helpers. It is *not* an operating system, and it is

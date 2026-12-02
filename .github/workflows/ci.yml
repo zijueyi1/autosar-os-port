@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request: {}
+  workflow_dispatch: {}
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build clang
+      - name: Verify include graph and host build matrix
+        run: |
+          python3 tools/check_includes.py
+          python3 tools/build_matrix.py --check
+      - name: Build and run host self-tests
+        run: |
+          CC=clang cmake --preset host
+          cmake --build --preset host
+          ./build/host/hk_host_selftest
+          ctest --test-dir build/host --output-on-failure

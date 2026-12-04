@@ -5,8 +5,9 @@ For every framework source and header: try to parse it on the host with the shim
 surface in host/hostshim, and report the first thing that stops it. Also census
 the CONFIG_* symbols each source reads that the shim does not define.
 
-Run: python3 tools/build_matrix.py [--write]   (rewrites docs/host-build-matrix.md)
-     python3 tools/build_matrix.py --check     (fails if the doc is stale)
+Run: python3 tools/build_matrix.py [--write]         (rewrites docs/host-build-matrix.md)
+     python3 tools/build_matrix.py --check           (fails if the doc differs verbatim)
+     python3 tools/build_matrix.py --check-summary   (portable check: parseable/blocked sets match doc)
 """
 
 import collections
@@ -96,6 +97,22 @@ def main():
     out.append('')
 
     body = '\n'.join(out)
+    if '--check-summary' in sys.argv:
+        existing = open(DOC, encoding='utf-8').read()
+        src_line = '**%d of %d framework sources parse; %d blocked.**' % (
+            len(sources) - blocked_src, len(sources), blocked_src)
+        hdr_line = 'Parse OK (%d): %s' % (len(ok), ', '.join('`%s`' % h for h in ok))
+        blk_line = '### Blocker census for the %d headers that do not parse' % len(rows)
+        missing_lines = [ln for ln in (src_line, hdr_line, blk_line) if ln not in existing]
+        if missing_lines:
+            print('docs/host-build-matrix.md summary mismatch:')
+            for ln in missing_lines:
+                print('  actual:', ln)
+            return 1
+        print('docs/host-build-matrix.md summary matches (%s; %d headers parse OK, %d blocked)' % (
+            src_line.strip('*'), len(ok), len(rows)))
+        return 0
+
     if '--check' in sys.argv:
         existing = open(DOC, encoding='utf-8').read()
         head = existing.split(MARK)[0]

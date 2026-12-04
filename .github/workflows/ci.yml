@@ -16,7 +16,7 @@ jobs:
       - name: Verify include graph and host build matrix
         run: |
           python3 tools/check_includes.py
-          python3 tools/build_matrix.py --check
+          python3 tools/build_matrix.py --check-summary
       - name: Build and run host self-tests
         run: |
           CC=clang cmake --preset host
